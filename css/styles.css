@@ -1,0 +1,228 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url(../img/textura-granito_1160-692.avif);
+}
+/* ================================================== */
+/* Header */
+/* ================================================== */
+header {
+    padding: clamp(15px, 4vw, 25px);
+    background-color: #4e4e4e;
+    color: white;
+    box-shadow: 2px 2px 20px black;
+}
+
+header h1 {
+    font-size: clamp(20px, 4vw, 30px);
+}
+
+header p {
+    color: gray;
+    margin-top: 5px;
+    font-size: clamp(12px, 2vw, 16px);
+}
+/* ================================================== */
+/* Tableroo */
+/* ================================================== */
+#tablero {
+    touch-action: none;
+}
+/* ================================================== */
+/* papeles */
+/* ================================================== */
+.postit {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    padding: 20px;
+    box-shadow: 2px 3px 8px #4b4b4b;
+    cursor: grab;
+}
+
+.postit,
+#crearPostit {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.postit p {
+    font-size: 16px;
+}
+
+/* ================================================== */
+/* COLORES Y POSICIONES*/
+/* ================================================== */
+
+.amarillo {
+    background-color: #fff2a8;
+    top: 30px;
+    left: 30px;
+}
+
+.rosa {
+    background-color: #ffcbd5;
+    top: 80px;
+    left: 220px;
+}
+
+.azul {
+    background-color: #c5e7ff;
+    top: 250px;
+    left: 80px;
+}
+
+.verde {
+    background-color: #c9f2ce;
+    top: 20px;
+    left: 300px;
+}
+
+/* ================================================== */
+/* BOTÓN - importante ehh */
+/* ================================================== */
+#crearPostit {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background-color: #4e4e4e;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    position: absolute;
+    touch-action: none;
+    user-select: none;
+}
+
+#crearPostit:hover {
+    box-shadow: 2px 2px 10px black;
+}
+
+/* ================================================== */
+.formulario {
+    display: block;
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario label,
+.formulario input,
+.formulario select,
+.formulario button {
+    display: none;
+}
+
+
+.formulario.modo-flex label,
+.formulario.modo-flex input,
+.formulario.modo-flex select,
+.formulario.modo-flex button {
+    display: block;
+}
+
+.formulario.modo-flex {
+    display: flex;
+    background-color: lightgray;
+    width: auto;
+    height: auto;
+    border-radius: 1em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: calc(100% - 30px);
+    padding: 20px;
+    box-shadow: 2px 3px 20px #4b4b4b;
+    opacity: 0.9;
+    z-index: 1000;
+}
+
+/* ========================================= */
+/* TABLETS */
+/* ========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    #tablero {
+        min-height: 85vh;
+        height: auto;
+    }
+
+    .postit {
+        width: 130px;
+        height: 130px;
+        padding: 15px;
+    }
+
+    .postit p {
+        font-size: 14px;
+    }
+
+}
+
+/* ========================================= */
+/* MÓVILES */
+/* ========================================= */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    #tablero {
+        min-height: 85vh;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .postit {
+        width: 110px;
+        height: 110px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .postit p {
+        font-size: 12px;
+    }
+
+    #crearPostit {
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+    }
+
+    .formulario.modo-flex {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .formulario input {
+        max-width: 100%;
+    }
+
+}
