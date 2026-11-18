@@ -1,4 +1,5 @@
 //===================================
+<<<<<<< HEAD
 // LOGIN CON GOOGLE
 //===================================
 
@@ -58,6 +59,8 @@ auth.onAuthStateChanged((usuario) => {
 });
 
 //===================================
+=======
+>>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 //Obstención del tablero
 //===================================
 const tablero = document.getElementById("tablero");

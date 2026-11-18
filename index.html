@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizarra de Post-its</title>
+<<<<<<< HEAD
 
     <link rel="stylesheet" href="css/styles.css">
 
@@ -15,6 +16,48 @@
     <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-auth-compat.js"></script>
 
     <!-- Configuración de Firebase -->
+=======
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="./js/app.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Proyecto #1 - WebApp para notas</h1>
+        <p>Juan Carlos García Muñoz - Optativa-Desarrollo Full-Stack</p>
+    </header>
+
+    <main id="tablero">       
+        
+        <button id="crearPostit" onclick="click_button()"> + </button>
+
+        
+        <form class="formulario" id="formulario">
+            <div>
+            <label for="texto">Texto:</label>
+            <input type="text" id="texto" name="texto">
+            <br>
+            <label for="opciones">Color:</label>
+            <select id="opciones" name="color">
+                <option value="amarillo">Amarillo</option>
+                <option value="rosa">Rosa</option>
+                <option value="verde">Verde</option>
+                <option value="azul">Azul</option>
+            </select>
+            <br>
+            <button class="boton-crear" type="submit">Crear post-it</button>
+            </div>
+        </form>
+
+        
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore-compat.js"></script>
+
+>>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBMck_SSXFChdkbr-DAovo2FUUf-3CkUSY",
@@ -28,11 +71,15 @@
         firebase.initializeApp(firebaseConfig);
 
         const db = firebase.firestore();
+<<<<<<< HEAD
         const auth = firebase.auth();
+=======
+>>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 
         console.log("Firebase conectado");
     </script>
 
+<<<<<<< HEAD
     <!-- JavaScript principal -->
     <script type="module" src="./js/app.js"></script>
 
@@ -79,8 +126,13 @@
         </form>
     </main>
 
+=======
+>>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 </body>
 
 </html>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
