@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -6,106 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizarra de Post-its</title>
-<<<<<<< HEAD
-
     <link rel="stylesheet" href="css/styles.css">
-
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-auth-compat.js"></script>
-
-    <!-- Configuración de Firebase -->
-=======
-    <link rel="stylesheet" href="css/styles.css">
-    <script defer src="./js/app.js"></script>
-</head>
-
-<body>
-
-    <header>
-        <h1>Proyecto #1 - WebApp para notas</h1>
-        <p>Juan Carlos García Muñoz - Optativa-Desarrollo Full-Stack</p>
-    </header>
-
-    <main id="tablero">       
-        
-        <button id="crearPostit" onclick="click_button()"> + </button>
-
-        
-        <form class="formulario" id="formulario">
-            <div>
-            <label for="texto">Texto:</label>
-            <input type="text" id="texto" name="texto">
-            <br>
-            <label for="opciones">Color:</label>
-            <select id="opciones" name="color">
-                <option value="amarillo">Amarillo</option>
-                <option value="rosa">Rosa</option>
-                <option value="verde">Verde</option>
-                <option value="azul">Azul</option>
-            </select>
-            <br>
-            <button class="boton-crear" type="submit">Crear post-it</button>
-            </div>
-        </form>
-
-        
-    </main>
-
-    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-app-compat.js"></script>
-
-    <script src="https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore-compat.js"></script>
-
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyBMck_SSXFChdkbr-DAovo2FUUf-3CkUSY",
-            authDomain: "post-its-a2c4e.firebaseapp.com",
-            projectId: "post-its-a2c4e",
-            storageBucket: "post-its-a2c4e.firebasestorage.app",
-            messagingSenderId: "1005354149221",
-            appId: "1:1005354149221:web:1a73a7c6be06c37e0e6d8c"
-        };
-
-        firebase.initializeApp(firebaseConfig);
-
-        const db = firebase.firestore();
-<<<<<<< HEAD
-        const auth = firebase.auth();
-=======
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
-
-        console.log("Firebase conectado");
-    </script>
-
-<<<<<<< HEAD
-    <!-- JavaScript principal -->
     <script type="module" src="./js/app.js"></script>
-
 </head>
 
 <body>
 
     <header>
-
         <h1>Proyecto #1 - WebApp para notas</h1>
-
         <p>Juan Carlos García Muñoz - Optativa-Desarrollo Full-Stack</p>
-        <div id="sesion">
-            <button type="button" id="loginGoogle">
-                Iniciar sesión con Google
-            </button>
-            <button type="button" id="cerrarSesion" hidden>
-                Cerrar sesión
-            </button>
-            <p id="usuario"></p>
-        </div>
 
+        <button type="button" id="botonSesion" class="oculto">Cerrar sesión</button>
     </header>
 
-    <main id="tablero">
+    <!-- Login / registro -->
+    <section id="panelSesion">
+        <div id="formAuth">
+            <input type="email" id="correo" placeholder="Correo">
+            <input type="password" id="password" placeholder="Contraseña (mín. 6)">
+            <p id="errorSesion"></p>
+            <button type="button" id="entrar">Entrar</button>
+            <button type="button" id="registrar">Registrarme</button>
+            <button type="button" id="entrarGoogle">Entrar con Google</button>
+        </div>
+    </section>
+
+    <main id="tablero" class="oculto">
         <button id="crearPostit" onclick="click_button()"> + </button>
+
         <form class="formulario" id="formulario">
             <div>
                 <label for="texto">Texto:</label>
@@ -119,20 +46,11 @@
                     <option value="azul">Azul</option>
                 </select>
                 <br>
-                <button class="boton-crear" type="submit">
-                    Crear post-it
-                </button>
+                <button class="boton-crear" type="submit">Crear post-it</button>
             </div>
         </form>
     </main>
 
-=======
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 </body>
 
 </html>
-
-<<<<<<< HEAD
-
-=======
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5

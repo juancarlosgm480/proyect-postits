@@ -44,10 +44,6 @@ header p {
     padding: 20px;
     box-shadow: 2px 3px 8px #4b4b4b;
     cursor: grab;
-<<<<<<< HEAD
-=======
-    -webkit-user-select: none;
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 }
 
 .postit,
@@ -230,3 +226,10 @@ header p {
     }
 
 }
+
+/* Login */
+.oculto { display: none !important; }
+#panelSesion { display: flex; justify-content: center; padding: 40px 15px; }
+#formAuth { display: flex; flex-direction: column; gap: 10px; width: 300px; background: white; padding: 20px; }
+#formAuth input, #formAuth button { padding: 10px; font-size: 16px; }
+#errorSesion { color: red; }

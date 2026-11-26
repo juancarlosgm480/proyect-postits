@@ -1,96 +1,70 @@
-//===================================
-<<<<<<< HEAD
-// LOGIN CON GOOGLE
-//===================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {
+    getFirestore, collection, doc, query, where,
+    onSnapshot, setDoc, updateDoc, deleteDoc
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
 
-// Crear proveedor de Google
-const proveedor = new firebase.auth.GoogleAuthProvider();
+const firebaseConfig = {
+    apiKey: "AIzaSyBMck_SSXFChdkbr-DAovo2FUUf-3CkUSY",
+    authDomain: "post-its-a2c4e.firebaseapp.com",
+    projectId: "post-its-a2c4e",
+    storageBucket: "post-its-a2c4e.firebasestorage.app",
+    messagingSenderId: "1005354149221",
+    appId: "1:1005354149221:web:1a73a7c6be06c37e0e6d8c"
+};
 
-// Obtener elementos HTML
-const botonLogin = document.getElementById("loginGoogle");
-const botonCerrar = document.getElementById("cerrarSesion");
-const usuarioHTML = document.getElementById("usuario");
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
 
-//===================================
-// INICIAR SESIÓN
-//===================================
-
-botonLogin.addEventListener("click", function() {
-    auth.signInWithPopup(proveedor)
-
-        .then((resultado) => {
-
-            let usuario = resultado.user;
-            console.log("Usuario conectado:", usuario.displayName);
-            console.log("Correo:", usuario.email);
-
-        })
-
-        .catch((error) => {
-
-            console.log("Error:", error.message);
-
-        });
-
-});
 
 //===================================
-// CERRAR SESIÓN
-//===================================
-
-botonCerrar.addEventListener("click", function() {
-    auth.signOut();
-});
-
-//===================================
-// COMPROBAR SESIÓN
-//===================================
-
-auth.onAuthStateChanged((usuario) => {
-    if (usuario) {
-        usuarioHTML.textContent = "Bienvenido, " + usuario.displayName;
-        botonLogin.hidden = true;
-        botonCerrar.hidden = false;
-    } else {
-        usuarioHTML.textContent = "No has iniciado sesión";
-        botonLogin.hidden = false;
-        botonCerrar.hidden = true;
-    }
-});
-
-//===================================
-=======
->>>>>>> 257ae8fce8b21a96121ec62d4b66b5822ad984e5
 //Obstención del tablero
 //===================================
-const tablero = document.getElementById("tablero");
+const main = document.getElementById("tablero");
 console.log("APP.JS FUNCIONA, por fiiin!!");
 
-//===================================
-//Obstener post-its en firebase
-//===================================
-db.collection("postits").onSnapshot((resultado) => {
-    tablero.querySelectorAll(".postit").forEach(postit => postit.remove());
+//===================================================
+//Obtener post-its en firebase (solo los del usuario)
+//===================================================
+let user = null;
+let cargando = false;   // evita crear dos escuchas a la vez
+let detenerEscucha = null;
 
-    resultado.forEach((documento) => {
-        const datos = documento.data();
+function cargarNotas() {
+    if (cargando || !user) return;
+    cargando = true;
 
-        if (datos.ID === "crearPostit") {
-            let boton = document.getElementById("crearPostit");
-            boton.style.left = datos.coordenadaX + "px";
-            boton.style.top = datos.coordenadaY + "px";
-            return;
-        }
+    const consulta = query(collection(db, "postits"), where("uid", "==", user.uid));
 
-        const postit = document.createElement("div");
-        postit.dataset.id = documento.id;
-        postit.className = "postit " + datos.color;
-        postit.textContent = datos.texto;
-        postit.style.left = datos.coordenadaX + "px";
-        postit.style.top = datos.coordenadaY + "px";
-        tablero.appendChild(postit);
-    });
-}, (error) => console.log(error));
+    detenerEscucha = onSnapshot(consulta, (resultado) => {
+        main.querySelectorAll(".postit").forEach(postit => postit.remove());
+
+        resultado.forEach((documento) => {
+            const datos = documento.data();
+
+            if (datos.ID === "crearPostit") {
+                let boton = document.getElementById("crearPostit");
+                boton.style.left = datos.coordenadaX + "px";
+                boton.style.top = datos.coordenadaY + "px";
+                return;
+            }
+
+            const postit = document.createElement("div");
+            postit.dataset.id = documento.id;
+            postit.className = "postit " + datos.color;
+            postit.textContent = datos.texto;
+            postit.style.left = datos.coordenadaX + "px";
+            postit.style.top = datos.coordenadaY + "px";
+            main.appendChild(postit);
+        });
+    }, (error) => console.log(error));
+}
 
 //===================================
 //Mostrar y ocultar formulario
@@ -105,6 +79,7 @@ function click_button() {
     if (click === 1) contenedor.classList.add('modo-flex');
     else contenedor.classList.remove('modo-flex');
 }
+window.click_button = click_button;   // el HTML lo llama con onclick
 
 //====================================
 //Variables para mover los post-its
@@ -119,7 +94,7 @@ let tiempoInicio = 0;
 //====================================
 //Obtener elemento mediante pointerdown
 //====================================
-tablero.addEventListener("pointerdown", function(event) {
+main.addEventListener("pointerdown", function(event) {
     let elemento = event.target.closest(".postit, #crearPostit");
 
     if (elemento) {
@@ -129,14 +104,14 @@ tablero.addEventListener("pointerdown", function(event) {
         offsetX = event.clientX - elemento.offsetLeft;
         offsetY = event.clientY - elemento.offsetTop;
         tiempoInicio = Date.now();
-        tablero.setPointerCapture(event.pointerId);
+        main.setPointerCapture(event.pointerId);
     }
 });
 
 //====================================
 //Mover postits con pointermove
 //====================================
-tablero.addEventListener("pointermove", function(event) {
+main.addEventListener("pointermove", function(event) {
     if (postitSeleccionado !== null) {
         let x = event.clientX - offsetX;
         let y = event.clientY - offsetY;
@@ -147,7 +122,7 @@ tablero.addEventListener("pointermove", function(event) {
 
 // Preguntado a la IA:
 // Por repasar...
-tablero.addEventListener("pointerup", function() {
+main.addEventListener("pointerup", function() {
     if (postitSeleccionado === null) return;
 
     let movimientoX = postitSeleccionado.offsetLeft - posicionInicialX;
@@ -158,7 +133,7 @@ tablero.addEventListener("pointerup", function() {
         let confirmar = confirm("¿Quieres eliminar este post-it?");
 
         if (confirmar) {
-            db.collection("postits").doc(postitSeleccionado.dataset.id).delete();
+            deleteDoc(doc(db, "postits", postitSeleccionado.dataset.id));
         } else {
             postitSeleccionado.style.transition = "left 0.3s, top 0.3s";
             postitSeleccionado.style.left = posicionInicialX + "px";
@@ -174,13 +149,14 @@ tablero.addEventListener("pointerup", function() {
     let y = postitSeleccionado.offsetTop;
 
     if (postitSeleccionado.id === "crearPostit") {
-        db.collection("postits").where("ID", "==", "crearPostit").get().then(resultado => {
-            resultado.forEach(documento => {
-                documento.ref.update({coordenadaX: x, coordenadaY: y});
-            });
-        });
+        setDoc(doc(db, "postits", "boton_" + user.uid), {
+            ID: "crearPostit",
+            uid: user.uid,
+            coordenadaX: x,
+            coordenadaY: y
+        }, { merge: true });
     } else {
-        db.collection("postits").doc(postitSeleccionado.dataset.id).update({
+        updateDoc(doc(db, "postits", postitSeleccionado.dataset.id), {
             coordenadaX: x,
             coordenadaY: y
         });
@@ -198,13 +174,13 @@ let postitTocado = null;
 let inicioX = 0;
 let inicioY = 0;
 
-tablero.addEventListener("pointerdown", function(event) {
+main.addEventListener("pointerdown", function(event) {
     postitTocado = event.target.closest(".postit");
     inicioX = event.clientX;
     inicioY = event.clientY;
 });
 
-tablero.addEventListener("pointerup", function(event) {
+main.addEventListener("pointerup", function(event) {
     if (event.pointerType !== "touch" || postitTocado === null) return;
 
     let movimiento = Math.abs(event.clientX - inicioX) + Math.abs(event.clientY - inicioY);
@@ -227,7 +203,7 @@ tablero.addEventListener("pointerup", function(event) {
 
             if (color === null || !colores.includes(color)) color = colorActual;
 
-            db.collection("postits").doc(postitTocado.dataset.id).update({
+            updateDoc(doc(db, "postits", postitTocado.dataset.id), {
                 texto: texto,
                 color: color
             });
@@ -252,14 +228,15 @@ formulario.addEventListener("submit", function(event) {
     let texto = document.getElementById("texto").value.trim();
     let color = document.getElementById("opciones").value;
 
-    if (texto === "") return;
+    if (texto === "" || !user) return;
 
-    let x = tablero.clientWidth / 2 - 75;
-    let y = tablero.clientHeight / 2 - 75;
-    let nuevoPostit = db.collection("postits").doc();
+    let x = main.clientWidth / 2 - 75;
+    let y = main.clientHeight / 2 - 75;
+    let nuevoPostit = doc(collection(db, "postits"));
 
-    nuevoPostit.set({
+    setDoc(nuevoPostit, {
         id: nuevoPostit.id,
+        uid: user.uid,
         texto: texto,
         color: color,
         coordenadaX: x,
@@ -270,4 +247,88 @@ formulario.addEventListener("submit", function(event) {
         formulario.classList.remove("modo-flex");
         click = 0;
     }).catch(error => console.log(error));
+});
+
+//===================================
+// LOGIN Y REGISTRO
+//===================================
+const panelSesion = document.getElementById("panelSesion");
+const botonSesion = document.getElementById("botonSesion");
+const errorSesion = document.getElementById("errorSesion");
+const correo = document.getElementById("correo");
+const password = document.getElementById("password");
+
+//===================================
+// REGISTRO 
+//===================================
+document.getElementById("registrar").addEventListener("click", () => {
+    createUserWithEmailAndPassword(auth, correo.value, password.value).then((userCredential) => {
+            user = userCredential.user;
+            console.log("Usuario registrado:", user.email);
+        }).catch((error) => {
+            errorSesion.textContent = error.code;
+            console.log(error.message);
+        });
+});
+
+//===============================
+// LOGIN con correo y contraseña
+//===============================
+document.getElementById("entrar").addEventListener("click", () => {
+    signInWithEmailAndPassword(auth, correo.value, password.value).then((userCredential) => {
+            user = userCredential.user;
+            console.log("Sesión iniciada:", user.email);
+            cargarNotas();
+        }).catch((error) => {
+            errorSesion.textContent = error.code;
+            console.log(error.message);
+        });
+});
+
+//====================================
+// LOGIN con Google 
+//====================================
+document.getElementById("entrarGoogle").addEventListener("click", () => {
+    signInWithPopup(auth, provider).then((result) => {
+            user = result.user;
+            console.log("Sesión con Google:", user.displayName);
+            cargarNotas();
+        }).catch((error) => {
+            errorSesion.textContent = error.code;
+            console.log(error.message);
+        });
+});
+
+//====================================
+// CERRAR SESIÓN 
+//====================================
+botonSesion.addEventListener("click", () => {
+    signOut(auth)
+        .then(() => console.log("Sesión cerrada"))
+        .catch((error) => console.log(error.code));
+});
+
+//======================================================================================
+// Firebase llama a esta función al cargar la página y cada vez que alguien entra o sale
+//======================================================================================
+// Estado de la sesión
+onAuthStateChanged(auth, usr => {
+    if (usr) {
+        user = usr;
+        panelSesion.classList.add("oculto");
+        main.classList.remove("oculto");
+        botonSesion.classList.remove("oculto");
+        errorSesion.textContent = "";
+        correo.value = "";
+        password.value = "";
+        cargarNotas();   // también al recargar la página
+    } else {
+        if (detenerEscucha) detenerEscucha();
+        cargando = false;
+        user = null;
+        panelSesion.classList.remove("oculto");
+        main.classList.add("oculto");
+        botonSesion.classList.add("oculto");
+        main.querySelectorAll(".postit").forEach(postit => postit.remove());
+    }
 });
